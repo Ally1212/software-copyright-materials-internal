@@ -1,0 +1,3 @@
+display_name: 软著内部四件套生成
+short_description: 从真实项目生成内部规范软著四件套 Word 材料并输出校验报告
+default_prompt: 使用 software-copyright-materials-internal 读取当前目录项目，按内部四件套规范生成软件著作权申请资料、源代码交存文档和校验报告。
