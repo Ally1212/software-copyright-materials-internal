@@ -10,7 +10,7 @@ from build_internal_application_docx import build_application_docx
 from build_internal_design_docx import build_design_docx
 from build_internal_manual_docx import build_manual_docx
 from build_internal_source_docx import build_source_docx
-from internal_common import copy_rule_file, docx_stats
+from internal_common import copy_rule_file
 from validate_internal_materials import validate, write_report
 
 
@@ -37,13 +37,12 @@ def cleanup_default_outputs(final_dir: Path) -> None:
                 path.unlink()
 
 
-def should_build_design(workdir: Path, manual_path: Path, mode: str) -> bool:
-    if mode == "always":
-        return True
-    if mode == "never":
-        return False
-    stats = docx_stats(manual_path)
-    return stats["images"] == 0
+def should_build_manual(document_mode: str) -> bool:
+    return document_mode in {"both", "manual"}
+
+
+def should_build_design_document(document_mode: str) -> bool:
+    return document_mode in {"both", "design"}
 
 
 def run(
@@ -53,7 +52,7 @@ def run(
     software_name: str,
     version: str,
     min_source_pages: int,
-    design_mode: str,
+    document_mode: str,
 ) -> dict[str, object]:
     final_dir = workdir / "正式资料"
     final_dir.mkdir(parents=True, exist_ok=True)
@@ -67,14 +66,20 @@ def run(
     warnings.extend(build_application_docx(workdir, app_path, software_name, version))
     outputs.append(str(app_path))
 
+    manual_stats: dict[str, int] = {"screenshots_or_placeholders": 0}
     manual_path = final_dir / "02-软件使用说明书.docx"
-    manual_stats = build_manual_docx(workdir, manual_path, software_name, version, min_pages=10)
-    outputs.append(str(manual_path))
+    if should_build_manual(document_mode):
+        manual_stats = build_manual_docx(workdir, manual_path, software_name, version, min_pages=10)
+        outputs.append(str(manual_path))
+    elif manual_path.exists():
+        manual_path.unlink()
 
     design_path = final_dir / "02-软件设计说明书.docx"
-    if should_build_design(workdir, manual_path, design_mode):
+    if should_build_design_document(document_mode):
         build_design_docx(workdir, design_path, software_name, version)
         outputs.append(str(design_path))
+    elif design_path.exists():
+        design_path.unlink()
 
     source_path = final_dir / "03-源代码交存文档.docx"
     source_manifest = build_source_docx(workdir, source_path, project, selection, software_name, version, min_source_pages)
@@ -96,6 +101,7 @@ def run(
         path = Path(output)
         lines.append(f"- `{path.name}` ({path.stat().st_size if path.exists() else 0} bytes)")
     lines.extend(["", "## 生成参数", ""])
+    lines.append(f"- 文档选择模式：{document_mode}")
     lines.append(f"- 源代码生成模式：{source_manifest.get('mode')}")
     lines.append(f"- 源代码页数：{source_manifest.get('page_count')}")
     lines.append(f"- 说明书截图/占位数量：{manual_stats.get('screenshots_or_placeholders')}")
@@ -120,14 +126,28 @@ def main() -> None:
     parser.add_argument("--software-name", default="")
     parser.add_argument("--version", default="V1.0")
     parser.add_argument("--min-source-pages", type=int, default=70)
-    parser.add_argument("--design-mode", choices=("auto", "always", "never"), default="auto")
+    parser.add_argument(
+        "--document-mode",
+        choices=("both", "manual", "design"),
+        default="both",
+        help="选择 02 号说明书类型：both=默认全选，manual=仅使用说明书，design=仅设计说明书",
+    )
+    parser.add_argument("--design-mode", choices=("auto", "always", "never"), default="auto", help="兼容旧命令，已由 --document-mode 取代")
     parser.add_argument("--fail-on-issues", action="store_true")
     args = parser.parse_args()
 
     workdir = Path(args.workdir)
     project = Path(args.project).resolve() if args.project else None
     selection = Path(args.selection).resolve() if args.selection else workdir / "草稿" / "代码文件选择.json"
-    result = run(workdir, project, selection, args.software_name, args.version, args.min_source_pages, args.design_mode)
+    result = run(
+        workdir,
+        project,
+        selection,
+        args.software_name,
+        args.version,
+        args.min_source_pages,
+        args.document_mode,
+    )
     print(f"OK internal materials: {workdir / '正式资料'}")
     for output in result["outputs"]:
         print(output)

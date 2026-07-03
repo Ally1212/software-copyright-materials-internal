@@ -5,8 +5,9 @@ description: >
   including an internal four-document profile. Use this skill when the user asks for
   软件著作权, 软著申请资料, 软著代码材料, 操作手册, 申请表信息, or explicitly mentions
   内部规范, 四件套, 软件信息采集表, 源代码交存文档, or 软著材料生成规则.
-  The internal profile produces 01-软件信息采集表.docx, 02-软件使用说明书.docx
-  or 02-软件设计说明书.docx, 03-源代码交存文档.docx, and validation reports.
+  The internal profile produces 01-软件信息采集表.docx, user-selected 02 documentation
+  (default both 02-软件使用说明书.docx and 02-软件设计说明书.docx), 03-源代码交存文档.docx,
+  and validation reports.
 user-invocable: true
 compatibility: >
   Requires Python 3.10+ with python-docx (pip install python-docx).
@@ -53,15 +54,18 @@ metadata:
 internal profile 的正式输出固定为：
 
 - `软件著作权申请资料/正式资料/01-软件信息采集表.docx`
-- `软件著作权申请资料/正式资料/02-软件使用说明书.docx`
+- `软件著作权申请资料/正式资料/02-软件使用说明书.docx`（可选）
+- `软件著作权申请资料/正式资料/02-软件设计说明书.docx`（可选）
 - `软件著作权申请资料/正式资料/03-源代码交存文档.docx`
 - `软件著作权申请资料/正式资料/软著材料生成规则.md`
 - `软件著作权申请资料/正式资料/生成报告.md`
 - `软件著作权申请资料/校验报告.md`
 
-如果截图不足或用户选择设计说明书，额外生成：
+`02` 号说明书必须让用户选择生成范围：
 
-- `软件著作权申请资料/正式资料/02-软件设计说明书.docx`
+- `both`：默认，全选，同时生成使用说明书和设计说明书。
+- `manual`：只生成使用说明书。
+- `design`：只生成设计说明书。
 
 internal profile 规则见：
 
@@ -76,7 +80,7 @@ ${CLAUDE_SKILL_DIR}/scripts/.venv/bin/python ${CLAUDE_SKILL_DIR}/scripts/run_int
   --project <项目目录> \
   --software-name "<软件全称>" \
   --version "V1.0" \
-  --design-mode auto
+  --document-mode both
 ```
 
 如本地没有 `${CLAUDE_SKILL_DIR}/scripts/.venv/bin/python`，可用 `python3`，但必须安装 `python-docx`。生成后必须查看 `软件著作权申请资料/校验报告.md`；阻塞问题必须修复，警告由用户裁决。
