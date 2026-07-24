@@ -1,27 +1,28 @@
 ---
-name: software-copyright-materials-internal
+name: software-copyright-materials-skill
 description: >
   Generate guided Chinese software copyright application materials from a real project,
-  including an internal four-document profile. Use this skill when the user asks for
+  including a structured four-document profile. Use this skill when the user asks for
   软件著作权, 软著申请资料, 软著代码材料, 操作手册, 申请表信息, or explicitly mentions
   内部规范, 四件套, 软件信息采集表, 源代码交存文档, or 软著材料生成规则.
-  The internal profile produces 01-软件信息采集表.docx, user-selected 02 documentation
+  The structured profile produces 01-软件信息采集表.docx, user-selected 02 documentation
   (default both 02-软件使用说明书.docx and 02-软件设计说明书.docx), 03-源代码交存文档.docx,
   and validation reports.
-user-invocable: true
-compatibility: >
-  Requires Python 3.10+ with python-docx (pip install python-docx).
-  Optional: .NET SDK 8.0+ for full OpenXML DOCX validation (run vendor/docx-toolkit/scripts/setup.sh).
 allowed-tools: >
   Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 metadata:
-  short-description: 按内部四件套规范生成软著材料
+  short-description: 按四件套规范生成软著材料
   author: Fokkyp + internal customization
   version: "1.2-internal"
   repository: https://github.com/Fokkyp/SoftwareCopyright-Skill
 ---
 
 # 软著申请资料生成
+
+## Compatibility
+
+Requires Python 3.10+ with `python-docx` (`pip install python-docx`).
+Optional: .NET SDK 8.0+ for full OpenXML DOCX validation via `vendor/docx-toolkit/scripts/setup.sh`.
 
 这个 skill 生成可审阅、可追溯的软著申请资料。核心原则：
 

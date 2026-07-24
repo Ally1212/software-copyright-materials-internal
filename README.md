@@ -1,6 +1,6 @@
-# 软著内部四件套生成 Skill
+# 中文软著材料生成 Skill
 
-这是一个给 Codex 使用的中文软件著作权材料生成 skill。它基于 [`Fokkyp/SoftwareCopyright-Skill`](https://github.com/Fokkyp/SoftwareCopyright-Skill) 做内部规范定制：保留原有的项目分析、业务理解、申请表字段、源码抽取和操作手册草稿流程，再增加一层“内部四件套”正式输出和校验。
+这是一个给 Codex 使用的中文软件著作权材料生成 skill。它基于 [`Fokkyp/SoftwareCopyright-Skill`](https://github.com/Fokkyp/SoftwareCopyright-Skill) 做规范化输出定制：保留原有的项目分析、业务理解、申请表字段、源码抽取和操作手册草稿流程，再增加一层“四件套”正式输出和校验。
 
 目标不是替代人工判断，也不是自动提交软著申请，而是把真实项目源码和项目资料整理成本地可审阅、可修改、可提交前导出的 Word 材料。
 
@@ -15,7 +15,7 @@
 - 代码页数、行数、格式不符合内部要求。
 - Fokkyp 默认输出和本地内部模板不一致。
 
-本 skill 的内部模式会生成固定文件名的正式资料，并输出 `校验报告.md`，把阻塞问题和人工裁决项列出来。
+本 skill 的四件套模式会生成固定文件名的正式资料，并输出 `校验报告.md`，把阻塞问题和人工裁决项列出来。
 
 ## 输出文件
 
@@ -41,7 +41,7 @@
 
 ## 整体流程
 
-内部四件套不是直接凭空生成。推荐先跑 Fokkyp 原始草稿流程，让 Codex 读取真实项目、形成业务理解、生成申请表字段、确认代码文件和操作手册草稿；确认后再运行内部正式输出层。
+四件套不是直接凭空生成。推荐先跑 Fokkyp 原始草稿流程，让 Codex 读取真实项目、形成业务理解、生成申请表字段、确认代码文件和操作手册草稿；确认后再运行正式输出层。
 
 ```mermaid
 flowchart TD
@@ -66,7 +66,7 @@ flowchart TD
     M1 --> N[确认 Markdown 草稿]
     M2 --> N
     M3 --> N
-    N --> O[运行 internal profile]
+    N --> O[运行四件套 profile]
     O --> O1{选择 02 号说明书}
     O1 --> O2[默认全选<br/>使用说明书 + 设计说明书]
     O1 --> O3[仅使用说明书]
@@ -108,14 +108,14 @@ flowchart TD
 
 ```bash
 mkdir -p ~/.codex/skills
-git clone https://github.com/Ally1212/software-copyright-materials-internal.git \
-  ~/.codex/skills/software-copyright-materials-internal
+git clone https://github.com/Ally1212/software-copyright-materials-skill.git \
+  ~/.codex/skills/software-copyright-materials-skill
 ```
 
 创建本地 Python 环境并安装 DOCX 依赖：
 
 ```bash
-cd ~/.codex/skills/software-copyright-materials-internal
+cd ~/.codex/skills/software-copyright-materials-skill
 python3 -m venv scripts/.venv
 scripts/.venv/bin/python -m pip install -r requirements.txt
 ```
@@ -127,7 +127,7 @@ scripts/.venv/bin/python -m pip install -r requirements.txt
 进入要申请软著的项目目录，对 Codex 说：
 
 ```text
-使用 software-copyright-materials-internal，按内部四件套规范生成软著材料
+使用 software-copyright-materials-skill，按四件套规范生成软著材料
 ```
 
 适合触发本 skill 的关键词：
@@ -145,8 +145,8 @@ scripts/.venv/bin/python -m pip install -r requirements.txt
 如果已经有 `软件著作权申请资料/草稿/`，可以直接运行：
 
 ```bash
-~/.codex/skills/software-copyright-materials-internal/scripts/.venv/bin/python \
-  ~/.codex/skills/software-copyright-materials-internal/scripts/run_internal_materials.py \
+~/.codex/skills/software-copyright-materials-skill/scripts/.venv/bin/python \
+  ~/.codex/skills/software-copyright-materials-skill/scripts/run_internal_materials.py \
   --workdir 软件著作权申请资料 \
   --project <项目目录> \
   --software-name "<软件全称>" \
@@ -171,14 +171,14 @@ scripts/.venv/bin/python -m pip install -r requirements.txt
 4. 生成并确认 `草稿/代码文件选择.json`，避免把依赖、构建产物、测试文件放入代码材料。
 5. 选择 `02` 号说明书类型：默认全选，也可只选使用说明书或只选设计说明书。
 6. 生成并确认 `草稿/操作手册.md`；如果只选设计说明书，仍建议保留业务理解和模块信息，便于生成模块设计内容。
-7. 运行 internal profile，生成正式四件套。
+7. 运行四件套 profile，生成正式四件套。
 8. 打开 `校验报告.md`，修复阻塞问题。
 9. 人工复核 Word 文件，确认无误后再导出 PDF 或按实际系统要求提交。
 
 ## 目录结构
 
 ```text
-software-copyright-materials-internal/
+software-copyright-materials-skill/
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
@@ -212,7 +212,7 @@ software-copyright-materials-internal/
 
 内部新增能力：
 
-- 内部四件套输出 profile
+- 四件套输出 profile
 - `01-软件信息采集表.docx`
 - 合并版 `03-源代码交存文档.docx`
 - `02` 号说明书选择模式：默认全选，也可二选一
