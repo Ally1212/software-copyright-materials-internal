@@ -1,8 +1,8 @@
-# 中文软著材料生成 Skill
+# 中文软著材料生成技能
 
-这是一个给 Codex 使用的中文软件著作权材料生成 skill。它基于 [`Fokkyp/SoftwareCopyright-Skill`](https://github.com/Fokkyp/SoftwareCopyright-Skill) 做规范化输出定制：保留原有的项目分析、业务理解、申请表字段、源码抽取和操作手册草稿流程，再增加一层“四件套”正式输出和校验。
+这是一个给 Codex 使用的中文软件著作权材料生成技能。它基于 [`Fokkyp/SoftwareCopyright-Skill`](https://github.com/Fokkyp/SoftwareCopyright-Skill) 做规范化输出定制：保留原有的项目分析、业务理解、申请表字段、源码抽取和操作手册草稿流程，再增加一层“四件套”正式输出和校验。
 
-目标不是替代人工判断，也不是自动提交软著申请，而是把真实项目源码和项目资料整理成本地可审阅、可修改、可提交前导出的 Word 材料。
+目标不是替代人工判断，也不是自动提交软著申请，而是把真实项目源码和项目资料整理成本地可审阅、可修改、可提交前导出的 Word 文档。
 
 ## 解决什么问题
 
@@ -13,9 +13,9 @@
 - 使用说明书没有截图或截图占位，不像真实说明书。
 - 源代码材料混入依赖、构建产物、第三方库、测试代码或锁文件。
 - 代码页数、行数、格式不符合内部要求。
-- Fokkyp 默认输出和本地内部模板不一致。
+- 上游默认输出和本地规范化模板不一致。
 
-本 skill 的四件套模式会生成固定文件名的正式资料，并输出 `校验报告.md`，把阻塞问题和人工裁决项列出来。
+本技能的四件套模式会生成固定文件名的正式资料，并输出 `校验报告.md`，把阻塞问题和人工裁决项列出来。
 
 ## 输出文件
 
@@ -66,12 +66,12 @@ flowchart TD
     M1 --> N[确认 Markdown 草稿]
     M2 --> N
     M3 --> N
-    N --> O[运行四件套 profile]
+    N --> O[运行四件套输出模式]
     O --> O1{选择 02 号说明书}
     O1 --> O2[默认全选<br/>使用说明书 + 设计说明书]
     O1 --> O3[仅使用说明书]
     O1 --> O4[仅设计说明书]
-    O2 --> P[生成内部四件套 DOCX]
+    O2 --> P[生成正式四件套 DOCX]
     O3 --> P
     O4 --> P
     P --> Q[复制软著材料生成规则]
@@ -104,7 +104,7 @@ flowchart TD
 
 ## 安装到 Codex
 
-克隆到 Codex skills 目录：
+克隆到 Codex 技能目录：
 
 ```bash
 mkdir -p ~/.codex/skills
@@ -120,7 +120,7 @@ python3 -m venv scripts/.venv
 scripts/.venv/bin/python -m pip install -r requirements.txt
 ```
 
-然后重启 Codex，让新 skill 生效。
+然后重启 Codex，让新技能生效。
 
 ## 在 Codex 中触发
 
@@ -130,7 +130,7 @@ scripts/.venv/bin/python -m pip install -r requirements.txt
 使用 software-copyright-materials-skill，按四件套规范生成软著材料
 ```
 
-适合触发本 skill 的关键词：
+适合触发本技能的关键词：
 
 - 软件著作权
 - 软著申请资料
@@ -171,7 +171,7 @@ scripts/.venv/bin/python -m pip install -r requirements.txt
 4. 生成并确认 `草稿/代码文件选择.json`，避免把依赖、构建产物、测试文件放入代码材料。
 5. 选择 `02` 号说明书类型：默认全选，也可只选使用说明书或只选设计说明书。
 6. 生成并确认 `草稿/操作手册.md`；如果只选设计说明书，仍建议保留业务理解和模块信息，便于生成模块设计内容。
-7. 运行四件套 profile，生成正式四件套。
+7. 运行四件套输出模式，生成正式四件套。
 8. 打开 `校验报告.md`，修复阻塞问题。
 9. 人工复核 Word 文件，确认无误后再导出 PDF 或按实际系统要求提交。
 
@@ -218,6 +218,6 @@ software-copyright-materials-skill/
 - `02` 号说明书选择模式：默认全选，也可二选一
 - 内部规范校验报告
 
-## License
+## 许可证
 
-MIT License. See [LICENSE](LICENSE).
+采用 MIT 许可证，详见 [LICENSE](LICENSE)。
