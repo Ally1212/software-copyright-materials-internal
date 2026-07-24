@@ -1,33 +1,32 @@
 ---
 name: software-copyright-materials-skill
 description: >
-  Generate guided Chinese software copyright application materials from a real project,
-  including a structured four-document profile. Use this skill when the user asks for
-  软件著作权, 软著申请资料, 软著代码材料, 操作手册, 申请表信息, or explicitly mentions
-  内部规范, 四件套, 软件信息采集表, 源代码交存文档, or 软著材料生成规则.
-  The structured profile produces 01-软件信息采集表.docx, user-selected 02 documentation
-  (default both 02-软件使用说明书.docx and 02-软件设计说明书.docx), 03-源代码交存文档.docx,
-  and validation reports.
+  从真实项目生成中文软件著作权申请材料，并按四件套规范输出正式文档和校验报告。
+  当用户提到软件著作权、软著申请资料、软著代码材料、操作手册、申请表信息、
+  内部规范、四件套、软件信息采集表、源代码交存文档或软著材料生成规则时使用。
+  四件套输出包含 01-软件信息采集表.docx、用户选择的 02 号说明书
+  （默认同时生成 02-软件使用说明书.docx 和 02-软件设计说明书.docx）、
+  03-源代码交存文档.docx 和校验报告。
 allowed-tools: >
   Bash, Read, Write, Edit, Glob, Grep, WebSearch, WebFetch
 metadata:
   short-description: 按四件套规范生成软著材料
-  author: Fokkyp + internal customization
+  author: Fokkyp + 中文规范化定制
   version: "1.2-internal"
   repository: https://github.com/Fokkyp/SoftwareCopyright-Skill
 ---
 
 # 软著申请资料生成
 
-## Compatibility
+## 兼容性
 
-Requires Python 3.10+ with `python-docx` (`pip install python-docx`).
-Optional: .NET SDK 8.0+ for full OpenXML DOCX validation via `vendor/docx-toolkit/scripts/setup.sh`.
+需要 Python 3.10+ 和 `python-docx`（`pip install python-docx`）。
+如果需要完整 OpenXML DOCX 校验，可选安装 .NET SDK 8.0+，并运行 `vendor/docx-toolkit/scripts/setup.sh`。
 
-这个 skill 生成可审阅、可追溯的软著申请资料。核心原则：
+这个技能生成可审阅、可追溯的软著申请资料。核心原则：
 
 - 固定输出目录：当前工作目录下的 `软件著作权申请资料/`。不要默认写到 `/tmp`、`/private/tmp` 或其他临时目录。
-- 只有测试 skill 自身时才允许显式指定临时目录；面向用户生成材料时必须写入当前目录。
+- 只有测试技能自身时才允许显式指定临时目录；面向用户生成材料时必须写入当前目录。
 - 先生成 Markdown 草稿，用户确认后再生成正式 Word/TXT。
 - 正式 Word/TXT 只能写入 `软件著作权申请资料/正式资料/`，不要散落在输出目录根部。
 - 正式 Word/TXT 的文字一律使用默认黑色字体，不生成蓝色超链接、主题色标题或其他彩色文字；Markdown 链接写入 Word 时必须转成普通文本。
@@ -46,13 +45,13 @@ Optional: .NET SDK 8.0+ for full OpenXML DOCX validation via `vendor/docx-toolki
 - 操作手册生成必须同步输出 `草稿/操作手册自检记录.md` 和 `草稿/操作手册自检记录.json`，记录初稿、按项目流程扩写、去制式表达等自检轮次；如果前 3 轮仍发现问题，必须继续补写修正，直到问题清零或记录无法自动修复的原因后再停止。
 - 截图方式必须先让用户选择：Chrome DevTools MCP、Codex Computer Use、用户自行截图。用户选完后，再检查当前 MCP / Computer Use 能力是否可用；如果用户说现在不截图、先跳过截图或截图失败，操作手册仍必须保留清晰可见的截图预留位置，正式 Word 中也要能看到。
 - 申请表信息中的硬件/系统环境必须让用户确认或填写，不能硬编码。
-- Word 生成能力必须使用本 skill 内置的 `vendor/docx-toolkit`；不得引用外部 DOCX 目录。
+- Word 生成能力必须使用本技能内置的 `vendor/docx-toolkit`；不得引用外部 DOCX 目录。
 
-## 内部四件套 Profile
+## 四件套输出模式
 
-当用户提到“内部规范”“四件套”“软件信息采集表”“源代码交存文档”“软著材料生成规则”，或要求完全符合用户提供的四份内部材料规范时，使用 internal profile。
+当用户提到“内部规范”“四件套”“软件信息采集表”“源代码交存文档”“软著材料生成规则”，或要求符合四份材料规范时，使用四件套输出模式。
 
-internal profile 的正式输出固定为：
+四件套输出模式的正式输出固定为：
 
 - `软件著作权申请资料/正式资料/01-软件信息采集表.docx`
 - `软件著作权申请资料/正式资料/02-软件使用说明书.docx`（可选）
@@ -68,7 +67,7 @@ internal profile 的正式输出固定为：
 - `manual`：只生成使用说明书。
 - `design`：只生成设计说明书。
 
-internal profile 规则见：
+四件套输出规则见：
 
 - `references/internal_material_rules.md`
 - `references/internal_output_spec.md`
